@@ -1,0 +1,130 @@
+{
+  "source_repository": "ISIF-3/Two-step-nucleation",
+  "commit": "9e0e9a15c04e69eb7694cce22272b4e9ce6b3162",
+  "source_study": "https://github.com/ISIF-3/Two-step-nucleation/blob/9e0e9a15c04e69eb7694cce22272b4e9ce6b3162/studies/metastable-trapping-3d-ca",
+  "source_tables": {
+    "feasibility_sweep": {
+      "url": "https://github.com/ISIF-3/Two-step-nucleation/blob/9e0e9a15c04e69eb7694cce22272b4e9ce6b3162/studies/metastable-trapping-3d-ca/examples/intermediate_trapping/feasibility_sweep/phase_fractions.csv",
+      "sha256": "f8ff30a7ed39aaf8e0682472fbc0090a120dde1f579c1502549b216588239c32",
+      "rows": 170
+    },
+    "feasibility_sweep_extension": {
+      "url": "https://github.com/ISIF-3/Two-step-nucleation/blob/9e0e9a15c04e69eb7694cce22272b4e9ce6b3162/studies/metastable-trapping-3d-ca/examples/intermediate_trapping/feasibility_sweep_extension/phase_fractions.csv",
+      "sha256": "90a1f1d8d34dc3ba5418410a0921b0fb507e057c8e17fa6805cd81110dd9f639",
+      "rows": 50
+    }
+  },
+  "unique_case_count": 202,
+  "reused_case_count": 18,
+  "material_sweep_unique_cases": 50,
+  "fixed_material_map_unique_cases": 156,
+  "common_material_and_thermal_cases": 4,
+  "mapped_temperature_K": [
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600
+  ],
+  "mapped_hold_s": [
+    1,
+    10,
+    100,
+    1000,
+    10000,
+    86400
+  ],
+  "map_shared_300K_trajectories": 12,
+  "M": 600,
+  "cells_per_edge": 256,
+  "box_nm": 164.73490204196628,
+  "seed": 225,
+  "ramp_start_K": 300,
+  "heating_and_cooling_leg_s": 60,
+  "storage_T_K": 298.15,
+  "storage_s": 86400,
+  "phase_fraction_unit": "fraction of the entire simulated box",
+  "in_450K_pair_sweep": "1 for each of the 5 by 5 material pairs at 450 K for 100 s, per protocol",
+  "in_fixed_material_map": "1 for unique runs used in the T vs hold-duration grids; at 300 K each ramp has zero temperature change, so use the same isothermal row for the two plots",
+  "retention_statistic": "B_largest_all_from_hold equals 1 when B is strictly larger than A and C at every stored time from the end of the hot hold through the end of room-temperature storage",
+  "representative_path_history": "Actual archived time_s and fractions arrays. T_K reconstructed by linear interpolation between the archived thermal leg endpoints. All 262 isothermal and 441 ramp-hold knots are included for each material.",
+  "archived_figure_script": "https://github.com/ISIF-3/Two-step-nucleation/blob/9e0e9a15c04e69eb7694cce22272b4e9ce6b3162/studies/metastable-trapping-3d-ca/tools/plot_publication_results.py",
+  "figures": {
+    "parameter_space_450K.png": {
+      "source_url": "https://github.com/ISIF-3/Two-step-nucleation/blob/9e0e9a15c04e69eb7694cce22272b4e9ce6b3162/studies/metastable-trapping-3d-ca/presentation/figures/parameter_space_450K.png",
+      "sha256": "fdb9a6dbabfd68e793e56ec856aefa235b01b9615892cc42a71269d03e679cf4"
+    },
+    "retention_temperature_time.png": {
+      "source_url": "https://github.com/ISIF-3/Two-step-nucleation/blob/9e0e9a15c04e69eb7694cce22272b4e9ce6b3162/studies/metastable-trapping-3d-ca/presentation/figures/retention_temperature_time.png",
+      "sha256": "34a1ac9e51fe5f3bef80b2e9ec80475ea4d29161a41e57e5952cf53f8468dd0a"
+    },
+    "conversion_temperature_time.png": {
+      "source_url": "https://github.com/ISIF-3/Two-step-nucleation/blob/9e0e9a15c04e69eb7694cce22272b4e9ce6b3162/studies/metastable-trapping-3d-ca/presentation/figures/conversion_temperature_time.png",
+      "sha256": "4803a6dc6f58551647f1c1c3c497685580642e0cbad03e7e4fed22b6cef4d95e"
+    }
+  },
+  "event_counts_in_representative_cases": [
+    {
+      "path": "retention",
+      "protocol": "isothermal",
+      "case_id": "s114_d0p3_isothermal_T450_t100_seed225",
+      "register_B": "2",
+      "register_mixed": "0",
+      "register_C": "0",
+      "register_independent_C": "1",
+      "independent_C_reaching_handoff": "0"
+    },
+    {
+      "path": "retention",
+      "protocol": "ramp_hold",
+      "case_id": "s114_d0p3_ramp_hold_T450_t100_seed225",
+      "register_B": "1",
+      "register_mixed": "0",
+      "register_C": "0",
+      "register_independent_C": "0",
+      "independent_C_reaching_handoff": "0"
+    },
+    {
+      "path": "partial_retention",
+      "protocol": "isothermal",
+      "case_id": "s108_d1_isothermal_T450_t100_seed225",
+      "register_B": "2",
+      "register_mixed": "0",
+      "register_C": "0",
+      "register_independent_C": "68",
+      "independent_C_reaching_handoff": "36"
+    },
+    {
+      "path": "partial_retention",
+      "protocol": "ramp_hold",
+      "case_id": "s108_d1_ramp_hold_T450_t100_seed225",
+      "register_B": "3",
+      "register_mixed": "0",
+      "register_C": "0",
+      "register_independent_C": "60",
+      "independent_C_reaching_handoff": "34"
+    },
+    {
+      "path": "conversion",
+      "protocol": "isothermal",
+      "case_id": "s108_d3_isothermal_T450_t100_seed225",
+      "register_B": "2",
+      "register_mixed": "0",
+      "register_C": "0",
+      "register_independent_C": "80",
+      "independent_C_reaching_handoff": "50"
+    },
+    {
+      "path": "conversion",
+      "protocol": "ramp_hold",
+      "case_id": "s108_d3_ramp_hold_T450_t100_seed225",
+      "register_B": "2",
+      "register_mixed": "0",
+      "register_C": "0",
+      "register_independent_C": "78",
+      "independent_C_reaching_handoff": "49"
+    }
+  ]
+}
