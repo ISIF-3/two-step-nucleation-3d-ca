@@ -1,0 +1,98 @@
+{
+  "material": {
+    "reference_K": 450.0,
+    "valid_T_K": [
+      298.0,
+      600.0
+    ],
+    "delta_mu_meV_atom": {
+      "AB": {
+        "at_reference": 70.0,
+        "slope_per_K": -0.035
+      },
+      "BC": {
+        "at_reference": 66.5,
+        "slope_per_K": -0.04
+      }
+    },
+    "sigma_mJ_m2": {
+      "AB": {
+        "at_reference": 120.0,
+        "slope_per_K": -0.025
+      },
+      "BC": {
+        "at_reference": 108.0,
+        "slope_per_K": -0.018947368421052633
+      }
+    },
+    "D_m2_s": {
+      "A": {
+        "at_reference": 1e-17,
+        "activation_eV": 0.7
+      },
+      "B": {
+        "at_reference": 1e-20,
+        "activation_eV": 0.9
+      }
+    },
+    "volume_A3_atom": {
+      "A": 30,
+      "B": 30,
+      "C": 30
+    },
+    "jump_length_A": {
+      "A": 2.5,
+      "B": 2.5
+    },
+    "q_split": 0.05
+  },
+  "solver": {
+    "M": 600,
+    "rtol": 1e-06,
+    "atol": 1e-24,
+    "max_step_K": 1.0,
+    "points_per_decade": 6,
+    "fresh_B_substeps": 8
+  },
+  "thermal": {
+    "protocols": [
+      "isothermal",
+      "ramp"
+    ],
+    "target_K": 450.0,
+    "hold_s": 100,
+    "start_K": 300,
+    "ramp_s": 60,
+    "cool_s": 60,
+    "storage_K": 298.15,
+    "storage_s": 86400
+  },
+  "ca": {
+    "cells_per_edge": 256,
+    "voxel_volume_A3": 266.46303491153526,
+    "handoff_multiplier": 2.0,
+    "face_cfl": 0.65,
+    "seed": 225,
+    "animation_frames": 40
+  },
+  "sweep": {
+    "enabled": true,
+    "temperatures_K": [
+      425.0,
+      450.0
+    ],
+    "hold_times_s": [
+      10.0,
+      100.0
+    ],
+    "sigma_BC_factors": [
+      1.0
+    ],
+    "D_B_factors": [
+      3.0
+    ],
+    "seeds": [
+      225
+    ]
+  }
+}
