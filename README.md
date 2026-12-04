@@ -2,6 +2,15 @@
 
 가상 A → B → C 계에서 준안정상 B가 얼마나 형성되고 냉각·보관 후 얼마나 남는지 계산한다. **계산 파일은 노트북 하나, 사용자가 바꾸는 입력은 JSON 하나**다. 저장소에서 노트북을 열면 실제 실행한 수식·코드·그림을 셀 순서대로 볼 수 있다. [모델 노트북](Two_Step_Nucleation_3D_CA.ipynb) · [입력 파라미터](parameters.json)
 
+## 스윕 결과 바로 보기
+
+| 보고 싶은 결과 | 그림과 원자료 |
+|---|---|
+| 같은 450 K·100초에서 물성에 따라 B가 얼마나 남는가 | [σ_BC와 D_B의 5×5 지도](sweep-study/parameter_space_450K.png) |
+| A가 B로 변한 뒤 B가 남는가, C가 자라는가 | [등온·승온의 세 경로](sweep-study/phase_paths_450K.png) · [A/B/C 시간 이력 CSV](sweep-study/path_history_450K.csv) |
+| 물성이 고정되면 어느 온도·유지 시간에서 B가 남는가 | [B 잔류 대표 물성](sweep-study/retention_temperature_time.png) · [C 전환 대표 물성](sweep-study/conversion_temperature_time.png) |
+| 각 점의 분율, 핵 이력과 재계산 설정 | [기존 스윕 202개 해설](sweep-study/README.md) · [원본별 계산점 CSV](sweep-study/case_summary.csv) |
+
 ## 바로 실행하기
 
 Python 3.11 이상의 환경에서 아래 명령으로 노트북을 연다. 같은 폴더에 있는 `parameters.json`을 수정한 뒤 **Kernel → Restart Kernel and Run All Cells**를 선택한다. 실행할 때마다 `results/`에 현재 입력 사본, 시간 이력, 핵별 위치와 ID, 그림, GIF를 저장한다. 보존할 이전 실행은 별도 폴더로 옮길 수 있다.
@@ -40,7 +49,7 @@ python -m jupyterlab Two_Step_Nucleation_3D_CA.ipynb
 
 계산 경로도 직접 확인할 수 있다. [형성 일](example-results/formation_work.png) · [미등록 클러스터 수밀도](example-results/unregistered_density.png) · [임계 통과율과 경계 이동](example-results/first_passage_rates.png) · [경로별 출현량 CSV](example-results/route_flux_history.csv)
 
-이 실행에서 등온은 4.5분, 승온 후 유지는 4.6분이 걸렸다. ME 두 개와 3D CA의 벽시계 시간이며 실행 환경·조건·시드에 따라 달라진다. Python 3.11, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.9.4, Pillow 12.3.0에서 검증했다. [단계별 실측 시간](example-results/runtime_s.json)
+최적화한 버전으로 실행했을 때 등온은 110.5초, 승온 후 유지는 123.2초가 걸렸다. ME 두 개와 3D CA의 벽시계 시간이며 실행 환경·조건·시드에 따라 달라진다. Python 3.11, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.9.4, Pillow 12.3.0에서 검증했다. [단계별 실측 시간](example-results/runtime_s.json)
 
 ## 수식에서 공간 조직까지
 
@@ -58,7 +67,7 @@ A의 ME 셀에서 미등록 수밀도와 경로별 최초 출현률을 먼저 �
 
 ## 온도·시간 지도
 
-`sweep.enabled`를 `true`로 바꾸면 지정한 온도 × 유지 시간 × σ_BC 배율 × D_B 배율 × 시드 × 열이력의 조합을 계산한다. 기본 입력의 전체 스윕은 54개 궤적이다. `results/sweep/`에 세 단계의 A/B/C 분율을 시드별로 저장하고, 지정한 시드들의 B 평균으로 유지 종료·보관 종료 지도를 그린다. 두 지도의 시간축은 모두 목표 온도에서의 **유지 시간**이다. B가 적게 남았을 때는 같은 행의 A와 C를 함께 보면 미변태와 안정상 전환을 구분할 수 있다.
+`sweep.enabled`를 `true`로 바꾸면 지정한 온도 × 유지 시간 × σ_BC 배율 × D_B 배율 × 시드 × 열이력의 조합을 계산한다. 기본 입력의 전체 스윕은 54개 궤적이다. 같은 물성·열이력에서 여러 시드를 지정하면 A와 B의 ME를 한 번 계산해 각 시드의 3D CA가 공유한다. `results/sweep/`에 세 단계의 A/B/C 분율을 시드별로 저장하고, 지정한 시드들의 B 평균으로 유지 종료·보관 종료 지도를 그린다. 두 지도의 시간축은 모두 목표 온도에서의 **유지 시간**이다. B가 적게 남았을 때는 같은 행의 A와 C를 함께 보면 미변태와 안정상 전환을 구분할 수 있다.
 
 
 ### 계산한 지도 예시
@@ -73,3 +82,17 @@ A의 ME 셀에서 미등록 수밀도와 경로별 최초 출현률을 먼저 �
 | 450 K | 100 s | <0.01% | <0.01% |
 
 [등온 지도](example-sweep/B_fraction_isothermal_sigma1.0_D3.0.png) · [승온 지도](example-sweep/B_fraction_ramp_sigma1.0_D3.0.png) · [실제 계산점 CSV](example-sweep/fractions_by_seed.csv) · [이 예시의 전체 입력 사본](example-sweep/parameters_used.json)
+
+
+## 코드 구조와 실행 시간
+
+Archify로 노트북의 계산 경로를 추적했다. A에서의 최초 임계 통과와 새 B 내부의 독립 C 핵생성이 어디서 합쳐지는지, CA가 상분율·조직을 어떻게 기록하는지 확인할 수 있다. 정적 분석 보고서는 코드 셀 39개의 함수와 호출 관계를 담고 있다. 분기가 가장 많은 `InterfaceGrowth._grow`는 여러 계면이 같은 복셀에 도달했을 때 전환될 부피를 결정한다. GitHub에서는 SVG를 바로 볼 수 있고, 대화형 HTML은 내려받아 브라우저에서 연다. [구조도 SVG](architecture/model-flow.svg) · [대화형 구조도 HTML](architecture/model-flow.html) · [코드 구조 분석 HTML](architecture/code-analysis.html)
+
+Ponytail 검토와 실행 프로파일에서 시간이 집중된 복셀 경계 갱신을 단순화했다. 바뀐 복셀에 닿는 면을 정렬해 중복을 없애고, 여러 상이 섞인 복셀을 찾을 때 후보가 적은 쪽을 조사한다. 분율만 필요한 스윕에서는 단면 복사를 생략하고, 물성과 열이력이 같은 시드들은 ME 결과를 공유한다.
+
+| 등온 조건 | 버전별 측정 횟수 | 공간 CA 시간 (이전 → 최적화) | ME 포함 계산 시간 (이전 → 최적화) |
+|---|---:|---:|---:|
+| 425 K / 10 s | 2 | 46.6 → 25.3 s | 55.4 → 33.4 s |
+| 450 K / 10 s | 1 | 70.1 → 36.3 s | 81.3 → 47.4 s |
+
+이 비교는 σ_BC(450 K) = 108 mJ/m², D_B 배율 3, M = 600, 256³ 복셀, 시드 225에서 같은 CPU 코어·BLAS 1스레드로 측정했다. 425 K는 두 실행의 중앙값, 450 K는 한 번의 관측값이다. 각 조건의 모든 시점의 상분율, 핵 ID·좌표·사건 이력, 중앙 단면과 3D 캡처가 이전 버전과 일치했다. 기준 450 K·100초의 등온 262개·승온 441개 시점에서도 전체 상분율·핵 이력 및 GIF 파일이 일치했다. [반복별 실측 시간과 결과 해시](architecture/benchmarks.csv)
