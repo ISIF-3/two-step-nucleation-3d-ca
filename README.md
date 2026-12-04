@@ -36,9 +36,11 @@ python -m jupyterlab Two_Step_Nucleation_3D_CA.ipynb
 
 [등온 GIF](example-results/isothermal.gif) · [승온 GIF](example-results/ramp.gif) · [상분율–시간 그림](example-results/phase_fractions.png) · [A/B/C 분율 CSV](example-results/stage_summary.csv) · [핵별 위치·사건 CSV](example-results/nucleus_events.csv)
 
+기존 256³ 기준 궤적과 대조했을 때 등온 262개 시점과 승온 441개 시점의 시간 및 A/B/C 분율이 모두 일치했다. 독립 노트북은 두 궤적을 처음부터 계산한다.
+
 계산 경로도 직접 확인할 수 있다. [형성 일](example-results/formation_work.png) · [미등록 클러스터 수밀도](example-results/unregistered_density.png) · [임계 통과율과 경계 이동](example-results/first_passage_rates.png) · [경로별 출현량 CSV](example-results/route_flux_history.csv)
 
-이 실행에서 등온은 5.8분, 승온 후 유지는 5.0분이 걸렸다. ME 두 개와 3D CA의 벽시계 시간이며 실행 환경·조건·시드에 따라 달라진다. Python 3.11, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.9.4, Pillow 12.3.0에서 검증했다. [단계별 실측 시간](example-results/runtime_s.json)
+이 실행에서 등온은 4.5분, 승온 후 유지는 4.6분이 걸렸다. ME 두 개와 3D CA의 벽시계 시간이며 실행 환경·조건·시드에 따라 달라진다. Python 3.11, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.9.4, Pillow 12.3.0에서 검증했다. [단계별 실측 시간](example-results/runtime_s.json)
 
 ## 수식에서 공간 조직까지
 
@@ -49,6 +51,8 @@ python -m jupyterlab Two_Step_Nucleation_3D_CA.ipynb
 | B에서 독립적으로 생기는 C | B가 생긴 시각부터의 열이력으로 B 내부 C의 최초 출현량 계산 | 그 시점에 남아 있는 B 부피에 적용. 먼저 생긴 코어는 같은 ID로 추적 |
 | 3D CA | 가용 모상 부피 × 경로별 출현률을 시간 적분해 핵 위치·종류를 표본화 | 임계 초과부터 원자 단위로 추적. 계면별 정수 임계크기의 2배에서 공간 성장으로 인계 |
 | 공간 성장과 관측 | 같은 ME의 부착·이탈 빈도와 유한한 반지름 변화에서 U(R,T) 계산 | 계면 전진·후퇴와 겹침을 처리한 각 시점의 A/B/C 부피분율, 3D 절단면 및 GIF |
+
+A의 ME 셀에서 미등록 수밀도와 경로별 최초 출현률을 먼저 확인할 수 있다. 뒤의 등온 CA 셀과 승온 CA 셀은 각각 독립적으로 실행 가능해, 같은 ME 결과에 다른 공간 난수 시드를 적용할 수 있다.
 
 원 모델의 형성 일과 전이식은 Kashchiev와 Auer–Kashchiev의 두 단계 핵생성 모형에 근거한다. 이 노트북이 사용하는 흡수 경계의 최초 통과율은 CA에서 핵 하나를 한 번 등록하기 위해 정의한 관측량이다. [Kashchiev (2020)](https://doi.org/10.1016/j.jcrysgro.2019.125300) · [Auer & Kashchiev (2022)](https://doi.org/10.1016/j.jcrysgro.2021.126469)
 
