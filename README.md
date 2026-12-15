@@ -1,4 +1,12 @@
-# Two-step nucleation · Master equation → 3D CA
+# Two-step nucleation · Master equation → 3D CA & KMC
+
+## GST-225 · 사건 기반 계면 성장
+
+[모델 구조와 수식](kmc/README.md) · [실행 노트북](kmc/Two_Step_Nucleation_KMC_3D_CA.ipynb) · [GST 물성 및 설정](kmc/gst225_parameters.json) · [두 열이력의 시드별 비교](kmc/pilot/readout_by_seed.csv)
+
+GST-225의 기본 계산은 열이력에 따라 핵생성을 계산한 뒤 3D 격자의 계면을 KMC로 갱신한다. 노트북은 같은 조건에서 시간 분할 CA도 실행해 두 계산의 차이를 확인한다. 아래의 가상 물질 예제와 스윕은 기존 계산 기록이다.
+
+## 가상 물질 · 시간 분할 CA
 
 가상 A → B → C 계에서 준안정상 B가 얼마나 형성되고 냉각·보관 후 얼마나 남는지 계산한다. **계산 파일은 노트북 하나, 사용자가 바꾸는 입력은 JSON 하나**다. 저장소에서 노트북을 열면 실제 실행한 수식·코드·그림을 셀 순서대로 볼 수 있다. [모델 노트북](Two_Step_Nucleation_3D_CA.ipynb) · [입력 파라미터](parameters.json)
 
