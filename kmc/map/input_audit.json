@@ -1,0 +1,21 @@
+{
+  "readout_and_thermal_grids_equal": true,
+  "n_unique_histories": 49,
+  "total_knots": 8994,
+  "temperatures_including_midpoints": 601,
+  "max_relative_difference_by_property": {
+    "temperature_k": 0.0,
+    "s_co": 0.0,
+    "s_cm": 0.0,
+    "gamma_mo": 0.0,
+    "gamma_cm": 0.0,
+    "f0": 0.0,
+    "g0": 0.0,
+    "c1": 0.0,
+    "q_split": 0.0,
+    "volume_ratio_c_over_m": 0.0,
+    "gamma_co": 3.5331394492152776e-16
+  },
+  "voxel_volume_A3": 266.46303491153526,
+  "handoff_multiplier": 2.0
+}

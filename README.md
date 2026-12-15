@@ -2,6 +2,10 @@
 
 ## GST-225 · 사건 기반 계면 성장
 
+[**GST-225 잔류 지도와 비교 결과**](kmc/map/README.md) · [시드별 비교 그림](kmc/map/gst225_kmc_ca_seed_composition.png) · [재현 코드](kmc/map/reproduce.py)
+
+![GST-225 300–600 K 잔류 지도](kmc/map/gst225_kmc_ca_map_means.png)
+
 [모델 구조와 수식](kmc/README.md) · [실행 노트북](kmc/Two_Step_Nucleation_KMC_3D_CA.ipynb) · [GST 물성 및 설정](kmc/gst225_parameters.json) · [두 열이력의 시드별 비교](kmc/pilot/readout_by_seed.csv)
 
 GST-225의 기본 계산은 열이력에 따라 핵생성을 계산한 뒤 3D 격자의 계면을 KMC로 갱신한다. 노트북은 같은 조건에서 시간 분할 CA도 실행해 두 계산의 차이를 확인한다. 아래의 가상 물질 예제와 스윕은 기존 계산 기록이다.

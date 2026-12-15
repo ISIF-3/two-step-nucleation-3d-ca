@@ -1,0 +1,152 @@
+{
+  "basis": "Unweighted native cells. 300 K counted once in overall metrics. Repeated holds are correlated.",
+  "deltas": "KMC minus time-stepped CA, percentage points",
+  "statistics": {
+    "all": {
+      "cells": 2352,
+      "mean_abs_pp": 3.0884182551670722,
+      "median_abs_pp": 0.0,
+      "within_5pp": 1969,
+      "within_10pp": 1985,
+      "at_least_25pp": 139,
+      "max_abs_pp": 62.5,
+      "max_example": [
+        "ramp_hold",
+        400,
+        13335.21432163324,
+        25.0,
+        87.5
+      ],
+      "CA_ge90": 947,
+      "KMC_ge90": 1021,
+      "both_ge90": 913,
+      "change_ge90": 142,
+      "either_ge90": 1055,
+      "n_diff_ge90_all_eight": 144,
+      "n_CA_sd_ge20": 384,
+      "n_KMC_sd_ge20": 332
+    },
+    "all_24h": {
+      "cells": 49,
+      "mean_abs_pp": 4.336734693877557,
+      "median_abs_pp": 9.825582188149884e-18,
+      "within_5pp": 36,
+      "within_10pp": 36,
+      "at_least_25pp": 2,
+      "max_abs_pp": 50.0,
+      "max_example": [
+        "ramp_hold",
+        425,
+        86400.0,
+        12.5,
+        62.5
+      ],
+      "CA_ge90": 18,
+      "KMC_ge90": 17,
+      "both_ge90": 15,
+      "change_ge90": 5,
+      "either_ge90": 20,
+      "n_diff_ge90_all_eight": 5,
+      "n_CA_sd_ge20": 11,
+      "n_KMC_sd_ge20": 12
+    },
+    "isothermal": {
+      "cells": 1200,
+      "mean_abs_pp": 2.6877290261052305,
+      "median_abs_pp": 0.0,
+      "within_5pp": 1011,
+      "within_10pp": 1017,
+      "at_least_25pp": 55,
+      "max_abs_pp": 49.99999999999996,
+      "max_example": [
+        "isothermal",
+        510,
+        237.13737056616552,
+        49.99999999999994,
+        99.9999999999999
+      ],
+      "CA_ge90": 489,
+      "KMC_ge90": 525,
+      "both_ge90": 470,
+      "change_ge90": 74,
+      "either_ge90": 544,
+      "n_diff_ge90_all_eight": 76,
+      "n_CA_sd_ge20": 209,
+      "n_KMC_sd_ge20": 183
+    },
+    "isothermal_24h": {
+      "cells": 25,
+      "mean_abs_pp": 4.000000000000012,
+      "median_abs_pp": 4.4178309482235255e-15,
+      "within_5pp": 18,
+      "within_10pp": 18,
+      "at_least_25pp": 1,
+      "max_abs_pp": 25.0,
+      "max_example": [
+        "isothermal",
+        360,
+        86400.0,
+        62.5,
+        37.5
+      ],
+      "CA_ge90": 8,
+      "KMC_ge90": 9,
+      "both_ge90": 7,
+      "change_ge90": 3,
+      "either_ge90": 10,
+      "n_diff_ge90_all_eight": 3,
+      "n_CA_sd_ge20": 7,
+      "n_KMC_sd_ge20": 6
+    },
+    "ramp_hold": {
+      "cells": 1200,
+      "mean_abs_pp": 3.433443458176204,
+      "median_abs_pp": 9.571472303973594e-18,
+      "within_5pp": 1001,
+      "within_10pp": 1012,
+      "at_least_25pp": 84,
+      "max_abs_pp": 62.5,
+      "max_example": [
+        "ramp_hold",
+        400,
+        13335.21432163324,
+        25.0,
+        87.5
+      ],
+      "CA_ge90": 461,
+      "KMC_ge90": 501,
+      "both_ge90": 446,
+      "change_ge90": 70,
+      "either_ge90": 516,
+      "n_diff_ge90_all_eight": 68,
+      "n_CA_sd_ge20": 175,
+      "n_KMC_sd_ge20": 149
+    },
+    "ramp_hold_24h": {
+      "cells": 25,
+      "mean_abs_pp": 4.5,
+      "median_abs_pp": 9.571472303973594e-18,
+      "within_5pp": 19,
+      "within_10pp": 19,
+      "at_least_25pp": 1,
+      "max_abs_pp": 50.0,
+      "max_example": [
+        "ramp_hold",
+        425,
+        86400.0,
+        12.5,
+        62.5
+      ],
+      "CA_ge90": 11,
+      "KMC_ge90": 9,
+      "both_ge90": 9,
+      "change_ge90": 2,
+      "either_ge90": 11,
+      "n_diff_ge90_all_eight": 2,
+      "n_CA_sd_ge20": 4,
+      "n_KMC_sd_ge20": 6
+    }
+  },
+  "threshold_tolerance_pp": 1e-08,
+  "phase_sum_max_error": 1.1324274851176597e-14
+}
