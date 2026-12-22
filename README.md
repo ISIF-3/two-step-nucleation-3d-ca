@@ -1,6 +1,24 @@
 # Two-step nucleation · Master equation → 3D CA & KMC
 
-## GST-225 · 사건 기반 계면 성장
+GST-225의 비정질(A)에서 준안정 cubic(B)이 생기고 안정 trigonal(C)로 바뀌는 과정을 계산한다. 마스터 방정식은 온도 이력에 따른 핵의 출현을, 3D 격자는 핵의 성장과 충돌을 추적한다.
+
+## GST-225 · WF99
+
+[**실행 노트북**](kmc/wf99/GST225_Growth_Probability_WF_KMC.ipynb) · [**GST 입력 JSON**](kmc/wf99/gst225_parameters.json) · [실행 방법과 모델 구조](kmc/wf99/README.md) · [검산 및 시드별 결과](kmc/wf99/checks/README.md)
+
+핵이 임계 크기를 넘으면 등록한다. **어느 크기부터 계면을 움직일지**는 경로별 성장확률로 정하고, **얼마나 빨리 움직일지**는 Wilson–Frenkel 식으로 계산한다. WF99의 99%는 현재 온도에서 핵이 1원자로 줄기 전에 600원자에 먼저 도달할 확률의 기준이다.
+
+[**수식 보드 · A4 3장**](kmc/wf99/board/GST225_equation_board_WF99_A4_3_borderless.pdf) · [교체용 3쪽](kmc/wf99/board/GST225_equation_board_WF99_A4_page3.pdf) · [한 장짜리 전체 보드](kmc/wf99/board/GST225_equation_board_WF99_EN.pdf) · [수식 번호와 코드 셀 대조표](kmc/wf99/board/README.md)
+
+[![WF99 구조도 3쪽. 핵 등록부터 성장확률, 계면속도, KMC 사건과 상분율까지](kmc/wf99/board/WF99_page3.png)](kmc/wf99/board/GST225_equation_board_WF99_A4_page3.pdf)
+
+| 계산 목적 | 계산 파일 | 결과 |
+|---|---|---|
+| **WF99**로 핵의 성장과 cubic 출현 확인 | [64³ 기본 실행](kmc/wf99/README.md) | [첫 cubic 1%와 16³ 전체 승온](kmc/wf99/checks/README.md) |
+| 기존 GST-225 KMC와 시간 분할 CA 비교 | [32³ 비교 노트북](kmc/Two_Step_Nucleation_KMC_3D_CA.ipynb) | [등온·승온 후 유지 지도](kmc/map/README.md) |
+| 가상 물질로 준안정상 포획 조건 탐색 | [256³ CA 노트북](Two_Step_Nucleation_3D_CA.ipynb) | [물성 및 열이력 스윕](sweep-study/README.md) |
+
+## 기존 GST-225 · KMC와 시간 분할 CA 비교
 
 [**GST-225 잔류 지도와 비교 결과**](kmc/map/README.md) · [시드별 비교 그림](kmc/map/gst225_kmc_ca_seed_composition.png) · [재현 코드](kmc/map/reproduce.py)
 
@@ -8,13 +26,13 @@
 
 [모델 구조와 수식](kmc/README.md) · [실행 노트북](kmc/Two_Step_Nucleation_KMC_3D_CA.ipynb) · [GST 물성 및 설정](kmc/gst225_parameters.json) · [두 열이력의 시드별 비교](kmc/pilot/readout_by_seed.csv)
 
-GST-225의 기본 계산은 열이력에 따라 핵생성을 계산한 뒤 3D 격자의 계면을 KMC로 갱신한다. 노트북은 같은 조건에서 시간 분할 CA도 실행해 두 계산의 차이를 확인한다. 아래의 가상 물질 예제와 스윕은 기존 계산 기록이다.
+위 지도는 임계 원자 수의 2배에서 공간 성장을 시작하고 원자 부착·이탈에 따른 반지름 변화로 속도를 계산한 기록이다. 이 결과를 재현할 때는 `kmc/`의 노트북과 같은 경로의 JSON을 함께 사용한다.
 
 ## 가상 물질 · 시간 분할 CA
 
 가상 A → B → C 계에서 준안정상 B가 얼마나 형성되고 냉각·보관 후 얼마나 남는지 계산한다. **계산 파일은 노트북 하나, 사용자가 바꾸는 입력은 JSON 하나**다. 저장소에서 노트북을 열면 실제 실행한 수식·코드·그림을 셀 순서대로 볼 수 있다. [모델 노트북](Two_Step_Nucleation_3D_CA.ipynb) · [입력 파라미터](parameters.json)
 
-## 스윕 결과 바로 보기
+## 가상 물질 CA · 스윕 결과 바로 보기
 
 | 보고 싶은 결과 | 그림과 원자료 |
 |---|---|
@@ -23,7 +41,7 @@ GST-225의 기본 계산은 열이력에 따라 핵생성을 계산한 뒤 3D �
 | 물성이 고정되면 어느 온도·유지 시간에서 B가 남는가 | [B 잔류 대표 물성](sweep-study/retention_temperature_time.png) · [C 전환 대표 물성](sweep-study/conversion_temperature_time.png) |
 | 각 점의 분율, 핵 이력과 재계산 설정 | [기존 스윕 202개 해설](sweep-study/README.md) · [원본별 계산점 CSV](sweep-study/case_summary.csv) |
 
-## 바로 실행하기
+## 가상 물질 CA · 바로 실행하기
 
 Python 3.11 이상의 환경에서 아래 명령으로 노트북을 연다. 같은 폴더에 있는 `parameters.json`을 수정한 뒤 **Kernel → Restart Kernel and Run All Cells**를 선택한다. 실행할 때마다 `results/`에 현재 입력 사본, 시간 이력, 핵별 위치와 ID, 그림, GIF를 저장한다. 보존할 이전 실행은 별도 폴더로 옮길 수 있다.
 
@@ -44,7 +62,7 @@ python -m jupyterlab Two_Step_Nucleation_3D_CA.ipynb
 
 온도 표는 해당 물성 키에 `{"T_K":[298,450,600],"values":[...]}` 형식으로 넣는다. 에너지 차이와 계면에너지는 T에 선형, D는 log D를 T에 선형 보간한다. D에 기준값과 활성화에너지를 넣으면 Arrhenius 식을 사용한다. 기준 박스의 한 복셀은 266.463 Å³이고, 예전에 선택한 육방 단위격자의 **부피**만 길이 척도로 사용한다. 물성과 열이력으로 특정 실험을 피팅하려면 계면에너지와 확산계수 등의 물리적 가정을 검토해야 한다.
 
-## 실제 실행 결과
+## 가상 물질 CA · 실제 실행 결과
 
 450 K에서 100초 유지한 두 계산이다. 노란색 B와 청록색 C가 함께 있는 절단면은 한 변 164.735 nm 박스에서 얻었다. 표의 비율은 전체 박스에 남은 B의 부피분율이다.
 
@@ -63,7 +81,7 @@ python -m jupyterlab Two_Step_Nucleation_3D_CA.ipynb
 
 최적화한 버전으로 실행했을 때 등온은 110.5초, 승온 후 유지는 123.2초가 걸렸다. ME 두 개와 3D CA의 벽시계 시간이며 실행 환경·조건·시드에 따라 달라진다. Python 3.11, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.9.4, Pillow 12.3.0에서 검증했다. [단계별 실측 시간](example-results/runtime_s.json)
 
-## 수식에서 공간 조직까지
+## 가상 물질 CA · 수식에서 공간 조직까지
 
 | 노트북에서 읽는 순서 | 계산한 값 | 다음 단계에서 쓰이는 곳 |
 |---|---|---|
@@ -77,7 +95,7 @@ A의 ME 셀에서 미등록 수밀도와 경로별 최초 출현률을 먼저 �
 
 원 모델의 형성 일과 전이식은 Kashchiev와 Auer–Kashchiev의 두 단계 핵생성 모형에 근거한다. 이 노트북이 사용하는 흡수 경계의 최초 통과율은 CA에서 핵 하나를 한 번 등록하기 위해 정의한 관측량이다. [Kashchiev (2020)](https://doi.org/10.1016/j.jcrysgro.2019.125300) · [Auer & Kashchiev (2022)](https://doi.org/10.1016/j.jcrysgro.2021.126469)
 
-## 온도·시간 지도
+## 가상 물질 CA · 온도·시간 지도
 
 `sweep.enabled`를 `true`로 바꾸면 지정한 온도 × 유지 시간 × σ_BC 배율 × D_B 배율 × 시드 × 열이력의 조합을 계산한다. 기본 입력의 전체 스윕은 54개 궤적이다. 같은 물성·열이력에서 여러 시드를 지정하면 A와 B의 ME를 한 번 계산해 각 시드의 3D CA가 공유한다. `results/sweep/`에 세 단계의 A/B/C 분율을 시드별로 저장하고, 지정한 시드들의 B 평균으로 유지 종료·보관 종료 지도를 그린다. 두 지도의 시간축은 모두 목표 온도에서의 **유지 시간**이다. B가 적게 남았을 때는 같은 행의 A와 C를 함께 보면 미변태와 안정상 전환을 구분할 수 있다.
 
@@ -96,7 +114,7 @@ A의 ME 셀에서 미등록 수밀도와 경로별 최초 출현률을 먼저 �
 [등온 지도](example-sweep/B_fraction_isothermal_sigma1.0_D3.0.png) · [승온 지도](example-sweep/B_fraction_ramp_sigma1.0_D3.0.png) · [실제 계산점 CSV](example-sweep/fractions_by_seed.csv) · [이 예시의 전체 입력 사본](example-sweep/parameters_used.json)
 
 
-## 코드 구조와 실행 시간
+## 가상 물질 CA · 코드 구조와 실행 시간
 
 Archify로 노트북의 계산 경로를 추적했다. A에서의 최초 임계 통과와 새 B 내부의 독립 C 핵생성이 어디서 합쳐지는지, CA가 상분율·조직을 어떻게 기록하는지 확인할 수 있다. 정적 분석 보고서는 코드 셀 39개의 함수와 호출 관계를 담고 있다. 분기가 가장 많은 `InterfaceGrowth._grow`는 여러 계면이 같은 복셀에 도달했을 때 전환될 부피를 결정한다. GitHub에서는 SVG를 바로 볼 수 있고, 대화형 HTML은 내려받아 브라우저에서 연다. [구조도 SVG](architecture/model-flow.svg) · [대화형 구조도 HTML](architecture/model-flow.html) · [코드 구조 분석 HTML](architecture/code-analysis.html)
 

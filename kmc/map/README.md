@@ -1,5 +1,7 @@
 # GST-225 · cubic 잔류 지도
 
+이 지도는 [기존 32³ KMC와 시간 분할 CA](../README.md)의 비교 결과다. 성장확률과 Wilson–Frenkel 속도를 적용한 [WF99 모델](../wf99/README.md)의 승온 결과는 [별도 검산 자료](../wf99/checks/README.md)에서 확인할 수 있다.
+
 같은 GST 물성과 벌크 격자에서 계면을 갱신하는 방법을 바꿨다. **cubic이 많이 남는 온도·시간 영역의 큰 형태는 두 방식에서 유사하다.** 400–425 K 승온 후 수 시간 유지하는 조건에서는 trigonal로 바뀐 상자 수가 달라 평균 cubic 분율 차이가 최대 62.5%p까지 커졌다.
 
 [모델 구조와 수식](../README.md) · [실행 노트북](../Two_Step_Nucleation_KMC_3D_CA.ipynb) · [GST 입력](../gst225_parameters.json) · [온도·시간별 평균과 표준편차](cubic_comparison.csv) · [90% 이상 관측 구간](windows.csv)

@@ -1,4 +1,12 @@
-# GST-225 · 열이력에서 상분율까지
+# GST-225 · 계면 KMC
+
+[**최신 WF99 모델과 실행법**](wf99/README.md) · [노트북](wf99/GST225_Growth_Probability_WF_KMC.ipynb) · [수식 보드](wf99/board/README.md) · [검산](wf99/checks/README.md)
+
+WF99는 성장확률 99%와 Wilson–Frenkel 속도를 사용한다. `wf99/`와 이 폴더의 입력 파일 이름이 같으므로 각 노트북 옆에 있는 JSON을 사용한다.
+
+## 기존 32³ 모델 · 열이력에서 상분율까지
+
+아래 수식과 비교 결과는 임계 원자 수의 2배에서 계면 성장으로 넘기는 기존 모델에 해당한다.
 
 **어떤 온도와 유지시간에서 준안정 cubic 상이 남는가?** 비정질 A에서 cubic B와 trigonal C가 생기는 경로를 추적한다. 새 핵이 처음 임계를 넘는 시점은 마스터 방정식(ME)이, 이미 공간 성장을 시작한 계면의 이동 순서와 시각은 kinetic Monte Carlo(KMC)가 결정한다. 두 과정은 같은 3D 격자에서 경쟁한다.
 
