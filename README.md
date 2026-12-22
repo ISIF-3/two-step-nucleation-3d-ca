@@ -16,6 +16,7 @@ GST-225의 비정질(A)에서 준안정 cubic(B)이 생기고 안정 trigonal(C)
 |---|---|---|
 | **WF99**로 핵의 성장과 cubic 출현 확인 | [64³ 기본 실행](kmc/wf99/README.md) | [첫 cubic 1%와 16³ 전체 승온](kmc/wf99/checks/README.md) |
 | 기존 GST-225 KMC와 시간 분할 CA 비교 | [32³ 비교 노트북](kmc/Two_Step_Nucleation_KMC_3D_CA.ipynb) | [등온·승온 후 유지 지도](kmc/map/README.md) |
+| 가상 물질의 A → B → C 성장 보기 | [32³ WF99 계산](example-results/kmc/README.md) | [등온·승온 GIF](#virtual-kmc) |
 | 가상 물질로 준안정상 포획 조건 탐색 | [256³ CA 노트북](Two_Step_Nucleation_3D_CA.ipynb) | [물성 및 열이력 스윕](sweep-study/README.md) |
 
 ## 기존 GST-225 · KMC와 시간 분할 CA 비교
@@ -27,6 +28,24 @@ GST-225의 비정질(A)에서 준안정 cubic(B)이 생기고 안정 trigonal(C)
 [모델 구조와 수식](kmc/README.md) · [실행 노트북](kmc/Two_Step_Nucleation_KMC_3D_CA.ipynb) · [GST 물성 및 설정](kmc/gst225_parameters.json) · [두 열이력의 시드별 비교](kmc/pilot/readout_by_seed.csv)
 
 위 지도는 임계 원자 수의 2배에서 공간 성장을 시작하고 원자 부착·이탈에 따른 반지름 변화로 속도를 계산한 기록이다. 이 결과를 재현할 때는 `kmc/`의 노트북과 같은 경로의 JSON을 함께 사용한다.
+
+<a id="virtual-kmc"></a>
+
+## 가상 물질 · 3D KMC로 본 두 단계 성장
+
+**600 K에서 모상 A가 금색 준안정상 B로 바뀐 뒤, B 안에서 청록색 안정상 C가 자란다.** 왼쪽은 상자 내부, 가운데는 새로 자라는 상, 오른쪽은 같은 순간의 전체 상분율이다.
+
+### 등온 · 600 K
+
+![가상 물질의 600 K 등온 KMC 성장과 상분율](example-results/kmc/isothermal.gif)
+
+### 60초 승온 · 300 → 600 K 도달 후 유지
+
+![가상 물질을 60초간 가열한 뒤 600 K에서 관측한 KMC 성장과 상분율](example-results/kmc/ramp_hold.gif)
+
+위쪽 시계는 열처리 시작부터의 실제 계산 시간이다. 두 성장 구간을 각각 확대해 A→B는 µs, B→C는 ms로 표시했다. 두 GIF 모두 **32³ · 20.6 nm · 시드 225**의 WF99 결과다. 기존 256³ CA와 한 칸의 크기를 같게 두었다. 450 K에서는 두 열이력 모두 16개 시드에서 A가 유지돼, 전환이 보이는 600 K를 골랐다.
+
+[계산 조건과 재현 코드](example-results/kmc/README.md) · [등온 프레임 CSV](example-results/kmc/isothermal.csv) · [승온 프레임 CSV](example-results/kmc/ramp_hold.csv) · [450·550·600 K 결과](example-results/kmc/stage_fractions.csv)
 
 ## 가상 물질 · 시간 분할 CA
 
