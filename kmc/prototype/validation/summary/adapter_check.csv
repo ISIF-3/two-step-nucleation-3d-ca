@@ -1,0 +1,2 @@
+rate_K_s,N,seed,events,proposals,frame_count,max_T_difference_K,max_fraction_difference
+0.6,32,701,2266,7849279,251,1.1368683772161603e-13,0.0

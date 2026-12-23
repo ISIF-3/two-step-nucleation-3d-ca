@@ -1,0 +1,9 @@
+{
+  "rate_K_s": 0.0,
+  "seconds": 2.826181947020814,
+  "thermal_knots": 101,
+  "first_T": 473.15,
+  "last_T": 473.15,
+  "end_s": 1800.0,
+  "sha256": "714744dab172549af8b61c40cc51cee4fa98907b9d413a2c7fb46f3619b70d65"
+}

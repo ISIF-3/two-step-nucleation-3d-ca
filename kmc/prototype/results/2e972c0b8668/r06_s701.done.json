@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "input": "2e972c0b866813c0be7658f79ed3c25a10a0e46eed95e022da85f8333f0e6f1a",
+    "source": "ada889e2a40225f3b6524f26d739f8da5ad9ef8e4b5313c57f5435f8dcc9ed79",
+    "me": "94538125e322cd5b591c92c58a093a2f11ede49fbd3dedec82cbf5d4aec3127f",
+    "N": 64,
+    "seed": 701,
+    "rate": 0.6
+  },
+  "sha256": {
+    "frames.csv": "760c56481a77ba3b077520aeb4309ebceba0b4e4ddb84fffc9d0640ce73bc259",
+    "stats.csv": "46b484e5a9b2f54ea0a718bf392a67588af783fa4055c77dc5f2559f60a8c4ff",
+    "events.csv": "89fe80a4108496cb931ca47dc05640a1cd5680e1cadbcdea0e3af40cdff954bd",
+    "atoms.csv": "c2203ccf6cd5f7e73a89e97d1f0dff31df1e5a5c5d9be8f7c4d5d1d9a16c8844",
+    "progress.csv": "b814b048729aa7213f86d3054e866f85198bdf4b0f0d3f1e4fa97a5bcfc8a50e"
+  }
+}

@@ -1,0 +1,18 @@
+study,observation_id,observed,temperature_K,lo_s,hi_s,criterion,end_704,end_705,end_706,phase_any,phase_throughout,compatible,robust
+Mio2017,30,cubic,473.15,1800.0,1800.0,assumed_isothermal,B,B,B,3,3,3,3
+Mio2017,31,cubic + trigonal,588.15,1800.0,1800.0,assumed_isothermal,B,B,B,0,0,0,0
+Li2019,50,cubic,423.15,405.0,465.0,first_positive,B,B,B,3,3,0,0
+Li2019,51,cubic,423.15,990.0,1050.0,first_positive,B,B,B,3,3,0,0
+Wu2022,52,amorphous,423.15,1800.0,1800.0,assumed_isothermal,B,B,B,0,0,0,0
+Wu2022,53,cubic,473.15,1800.0,1800.0,assumed_isothermal,B,B,B,3,3,3,3
+Wu2022,54,cubic,523.15,1800.0,1800.0,assumed_isothermal,B,B,C,2,2,2,2
+Wu2022,55,trigonal,573.15,1800.0,1800.0,assumed_isothermal,B,B,B,0,0,0,0
+Luong2021,57,amorphous,408.15,2135.0,2435.0,phase,B,B,B,0,0,0,0
+Luong2021,58,amorphous + cubic,413.15,2440.0,2740.0,first_positive,B,B,B,0,0,0,0
+Luong2021,59,cubic,433.15,3660.0,3960.0,phase,B,B,B,3,3,3,3
+Luong2021,60,amorphous + cubic,443.15,4270.0,4570.0,phase,B,B,B,0,0,0,0
+Luong2021,61,cubic,453.15,4880.0,5180.0,phase,B,B,B,3,3,3,3
+Luong2021,62,cubic,473.15,6100.0,6400.0,phase,B,B,B,3,3,3,3
+Luong2021,63,cubic,503.15,7930.0,8230.0,phase,B,B,B,3,3,3,3
+Luong2021,64,cubic,543.15,10370.0,10670.0,phase,C,C,C,0,0,0,0
+Luong2021,65,cubic + trigonal,573.15,12200.0,12500.0,phase,C,C,C,0,0,0,0

@@ -1,41 +1,50 @@
-# Two-step nucleation · Master equation → 3D KMC
+# GST-225 · Two-step nucleation and spatial KMC
 
-열처리 중에 준안정상 B가 언제 생기고, 얼마나 남고, 어떤 조건에서 안정상 C로 바뀌는지 계산한다. 마스터 방정식으로 열이력에 따른 핵의 출현을 구하고, 3D KMC로 계면의 이동과 상분율 변화를 추적한다.
+[**화이트보드 · 모델과 결과 5쪽**](kmc/prototype/board/GST225_spatial_WF99_A4_5_with_results.pdf) · [수식 보드 3쪽](kmc/prototype/board/GST225_spatial_WF99_A4_3_borderless.pdf) · [실행 노트북](kmc/prototype/GST225_Kato_Spatial_WF99.ipynb) · [전체 검증 69건](kmc/prototype/validation/README.md)
 
-[**WF99 노트북**](kmc/wf99/GST225_Growth_Probability_WF_KMC.ipynb) · [GST-225 입력](kmc/wf99/gst225_parameters.json) · [실행 방법](kmc/wf99/README.md) · [수식 보드 PDF](kmc/wf99/board/GST225_equation_board_WF99_A4_3_borderless.pdf) · [검산 결과](kmc/wf99/checks/README.md)
+**비정질 GST에서 cubic이 먼저 생기고, 어느 조건에서 trigonal로 바뀌는가?** 이 브랜치는 공간 제약을 반영한 WF99 모델로 핵의 생성, 수축, 소멸과 계면 성장을 추적한다. Kato의 연속 승온 조건에서 12회 모두 cubic이 먼저 검출됐고, 11회는 600 K까지 trigonal도 검출됐다.
 
-<a id="virtual-kmc"></a>
+[![GST-225의 3D 격자 단면에서 본 비정질에서 cubic으로의 전환과 cubic에서 trigonal로의 전환](kmc/prototype/board/kato_preview.gif)](kmc/prototype/results/2e972c0b8668/kato_spatial.mp4)
 
-## 가상 물질 · 3D KMC로 본 두 단계 성장
+**0.6 K/s · 시드 701 · 64³ 격자의 한 단면**　회색은 비정질, 파랑은 cubic, 주황은 trigonal이다. 위의 백분율은 시료 전체의 해당 상 체적분율이다. 각 화면의 시계는 해당 상이 0.1%에 도달한 순간에 시작한다. 왼쪽은 초, 오른쪽은 밀리초 단위다. 프레임은 분율 변화에 맞춰 배치했다. [원본 영상](kmc/prototype/results/2e972c0b8668/kato_spatial.mp4) · [프레임별 시간과 온도](kmc/prototype/results/2e972c0b8668/section_clock.csv)
 
-회청색 모상 A에서 금색 준안정상 B가 자라고, B 안에서 청록색 안정상 C가 생긴다. 왼쪽은 상자 내부, 가운데는 성장 중인 상, 오른쪽은 전체 상자의 부피분율이다.
+## 핵에서 상분율까지
 
-### 600 K 등온
+1. **핵의 첫 출현**　비등온 마스터 방정식은 온도가 바뀌어도 아직 등록되지 않은 클러스터 분포를 이어서 계산한다. 임계 경계를 처음 넘은 핵을 경로별로 집계한다.
+2. **공간 점유**　등록할 공간이 있으면 핵은 그 순간부터 여러 복셀의 일부를 차지할 수 있다. 다른 핵과 접촉하면 남은 공간을 다시 검사한다. 수축할 때는 자신의 점유분만 돌려준다.
+3. **성장 인계**　현재 온도에서 고립된 핵이 단량체로 돌아가기 전에 600원자에 도달할 확률이 99% 이상이면 해당 계면을 Wilson–Frenkel 성장 규칙으로 넘긴다. 인계 순간에 상분율은 연속이다.
 
-![가상 물질의 600 K 등온 KMC 성장과 상분율](example-results/kmc/isothermal.gif)
+[수식 번호와 노트북 절 대응표](kmc/prototype/board/README.md) · [입력 물성](kmc/prototype/gst225_parameters.json) · [온도별 임계 크기와 인계 크기](kmc/prototype/results/2e972c0b8668/thermal_inputs.csv) · [실행 방법](kmc/prototype/README.md)
 
-### 300 K에서 600 K까지 60초 승온 후 유지
+## 실험과 얼마나 맞았나
 
-![승온 후 600 K에서 진행되는 가상 물질의 KMC 성장과 상분율](example-results/kmc/ramp_hold.gif)
+| 관측 조건 | 결과 | 판정 기준 |
+|---|---|---|
+| Kato 연속 승온, cubic | 12/12회가 실험 온도 ±20 K 이내, 평균 절대오차 8.07 K | 4개 승온 속도 × 3개 시드 |
+| Kato 연속 승온, trigonal | 8/12회가 ±20 K 이내, 검출된 11회의 평균 절대오차 17.04 K | 2.5 K/s의 한 시드는 600 K까지 미검출 |
+| Li 두 칩과 Luong 계단식 승온 | 세 이력 모두 cubic이 실험보다 20 K 먼저 나타남 | 5 K 간격의 유지 단계 4개 차이 |
+| Luong의 상 공존 | 9개 관측 단계 중 4개에서 세 시드 모두 일치 | 실험의 573.15 K 공존 단계에서 모델은 이미 trigonal로 전환 |
 
-두 영상은 **32³ 격자 · 한 변 20.6 nm · 시드 225**로 계산한 예시다. 위쪽 시계는 열처리 시작부터의 누적 시간이다. 두 전환 사이의 대기 구간은 생략했고, 오른쪽 그래프에서 A→B는 µs, B→C는 ms 단위로 확대했다.
+Kato의 0.6 K/s 첫 cubic 검출은 비정질 쪽 부착 빈도 배율을 정할 때 사용했다. 이 실험에는 보정에 쓴 점이 포함된다. 모델의 검출 기준은 2초 간격으로 읽은 첫 1%이며 실제 XRD 검출 문턱은 알려져 있지 않다. 승온 종료 때 cubic이 남은 한 사례만으로 냉각 후 장기 잔류를 판단할 수 없다.
 
-[계산 조건과 재현 코드](example-results/kmc/README.md) · [등온 프레임 CSV](example-results/kmc/isothermal.csv) · [승온 프레임 CSV](example-results/kmc/ramp_hold.csv) · [450·550·600 K 결과](example-results/kmc/stage_fractions.csv)
+[![Kato 승온 속도별 실험과 검출 결과](kmc/prototype/validation/summary/kato.png)](kmc/prototype/validation/summary/ramp.csv)
 
-## GST-225 · WF99 기본 계산
+## 결과와 재현
 
-GST-225에서는 A가 비정질, B가 cubic, C가 trigonal이다. 기본 노트북은 64³ 격자에서 301.15 K부터 0.6 K/s로 승온한다. 2초마다 분율을 읽고 cubic이 처음 1% 이상으로 관측되면 해당 시드의 계산을 종료한다.
+**본 비교 54건**에는 Kato 기준 12건, 시료 크기 대조 24건, 온도 간격 대조 6건, 추가 시드 3건, Li·Luong 9건이 포함된다. 승온 이력이 불분명한 Mio·Wu **참고 계산 15건**은 등온 유지 종료를 가정했다. 판독기 재현 시험은 69건에서 제외했다.
 
-[시드별 결과와 첫 통과 시각](kmc/wf99/checks/README.md) · [600 K까지 계산하는 방법](kmc/wf99/README.md)
+| 찾는 자료 | 파일 |
+|---|---|
+| Kato 실험과 모델 | [실험표](kmc/prototype/kato_observations.csv) · [시드별 첫 검출](kmc/prototype/results/2e972c0b8668/seed_onsets.csv) · [전체 분율 이력](kmc/prototype/results/2e972c0b8668/phase_histories.png) · [핵별 소멸과 인계](kmc/prototype/results/2e972c0b8668/trigonal_fates.png) |
+| 외부 실험과 대조 계산 | [문헌 관측값](kmc/prototype/validation/observations.csv) · [검증 보고서](kmc/prototype/validation/README.md) · [요약표와 그래프](kmc/prototype/validation/summary/) |
+| 재분석 가능한 원자료 | [기준 계산 12건](kmc/prototype/results/2e972c0b8668/) · [추가 계산과 검산용 압축 파일](kmc/prototype/validation/archives/) · [사건과 부피 검산](kmc/prototype/validation/summary/audit.csv) |
 
-## 핵의 등록과 계면 성장
+저장된 궤적에서 표와 그림을 다시 만들려면 Linux 또는 WSL에서 Python 3.11 이상과 NumPy, Matplotlib를 준비한 뒤 아래 명령을 실행한다. 이 명령은 저장된 결과를 풀어 검산하며 KMC 시뮬레이션을 새로 시작하지 않는다.
 
-핵이 임계 크기를 넘으면 위치와 ID를 부여한다. 현재 온도에서 핵이 1원자로 줄기 전에 600원자에 먼저 도달할 확률이 **99% 이상**이면 계면 성장으로 넘긴다. 이후 Wilson–Frenkel 식으로 계면속도를 계산한다.
+```bash
+git clone --branch prototype --single-branch https://github.com/ISIF-3/two-step-nucleation-3d-ca.git
+cd two-step-nucleation-3d-ca
+bash kmc/prototype/validation/reproduce.sh
+```
 
-[![핵 등록, 성장확률, 계면속도와 KMC 사건을 연결한 WF99 구조도](kmc/wf99/board/WF99_page3.png)](kmc/wf99/board/GST225_equation_board_WF99_A4_page3.pdf)
-
-[수식과 코드 셀 대조표](kmc/wf99/board/README.md) · [A4 3장](kmc/wf99/board/GST225_equation_board_WF99_A4_3_borderless.pdf) · [교체용 3쪽](kmc/wf99/board/GST225_equation_board_WF99_A4_page3.pdf) · [전체 보드 한 장](kmc/wf99/board/GST225_equation_board_WF99_EN.pdf)
-
----
-
-[이전 모델과 계산 기록](archive/README.md)
+[기존 WF99 모델과 가상 물질 예시](https://github.com/ISIF-3/two-step-nucleation-3d-ca/tree/main) · [이전 CA 자료](archive/README.md)

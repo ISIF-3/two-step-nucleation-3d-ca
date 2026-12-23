@@ -1,0 +1,38 @@
+{
+  "observations.csv": {
+    "original_sha256": "9dfb5c0222b6d77f53da55e5b8f38c8150926ac74ae01bb2b189763cf2cff0f2",
+    "subset_sha256": "59bf9474463a5cf936e87a9483d51930419300fe91db6a8b50c62bec01567cf4",
+    "observation_ids": [
+      30,
+      31,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ]
+  },
+  "earlier_onsets.csv": {
+    "original_sha256": "23952f6e2466ed96ca056f44b53beba354945c77d1b77ec4d462745a204efbcb",
+    "subset_sha256": "93b177f778b662088810554b06c45b2564066d22ae3b34b69822134cc9309eae",
+    "alpha_A": 5e-06
+  }
+}
