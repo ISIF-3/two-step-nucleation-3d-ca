@@ -1,6 +1,6 @@
 # GST-225 · Spatial WF99 수식 보드
 
-[**모델과 결과 · A4 가로 5쪽**](GST225_spatial_WF99_A4_5_with_results.pdf) · [수식 보드 · A4 가로 3쪽](GST225_spatial_WF99_A4_3_borderless.pdf) · [연속 포스터](GST225_spatial_WF99_poster.pdf) · [노트북](../GST225_Kato_Spatial_WF99.ipynb) · [검증 보고서](../validation/README.md)
+[**모델과 결과 · A4 가로 5쪽**](GST225_spatial_WF99_A4_5_with_results.pdf) · [수식 보드 · A4 가로 3쪽](GST225_spatial_WF99_A4_3_borderless.pdf) · [연속 포스터](GST225_spatial_WF99_poster.pdf) · [노트북](../GST225_Kato_Spatial_WF99.ipynb) · [검증 보고서](../validation/README.md) · [3D 재생](kato_3d.gif)
 
 **핵이 등록된 시각, 성장 법칙이 바뀐 시각, 실험과 비교할 시각**을 따로 기록한다. 예를 들어 450 K에서 cubic 내부에 독립적으로 생긴 trigonal 핵은 임계 크기 132원자를 넘으면 등록 후보가 된다. 자리가 있어 등록되면 바로 상분율에 반영된다. 201원자에서 계면 성장으로 인계될 때 이미 차지한 부피는 그대로 유지된다. 시료 전체의 trigonal 분율이 1%에 도달하는 시각은 이 두 사건과 별도로 계산한다.
 
@@ -16,7 +16,7 @@
 | [3쪽](sheet-3.png) · 15–16 | 사용 가능한 부피에서 등록 위치 선택, 부분 점유, 이웃 접촉과 수축 | 7절, 10–14절 |
 | [3쪽](sheet-3.png) · 17–19 | 성장확률, Wilson–Frenkel 순속도, 사건 선택과 시간 갱신 | 7–8절, 10–15절 |
 | [3쪽](sheet-3.png) · 20–21 | 복셀별 부피 보존, 전체 상분율, 첫 통과와 2초 판독 | 16–20절 |
-| [4쪽](sheet-4.png) · Kato | 연속 승온, 핵별 이력, 검출 온도와 시드 차이 | 18–22절, [시드별 결과](../results/2e972c0b8668/seed_onsets.csv) |
+| [4쪽](sheet-4.png) · Kato | 3D 성장, 핵별 이력, 검출 온도와 시드 차이 | 18–23절, [시드별 결과](../results/2e972c0b8668/seed_onsets.csv) |
 | [5쪽](sheet-5.png) · Li·Luong | 계단식 승온, 부피·온도 간격·검출 문턱과 열이력의 영향 | [검증 코드](../validation/reproduce.sh), [전체 결과표](../validation/summary/) |
 
 01–08은 [기존 화이트보드](../../wf99/board/README.md)의 문헌 유도 과정이다. 07a에는 수증기·물·얼음 예시가 포함돼 있다. 실제 GST 계산은 09부터 시작하며 각 상의 원자 부피와 세 계면에너지를 구분한다. 08의 순유량과 13의 최초 진입률은 구분해서 읽어야 한다.
@@ -47,7 +47,7 @@
 
 [![Kato 연속 승온 12회, 시료 단면과 검출 온도](sheet-4.png)](sheet-4.png)
 
-[검출 온도](../results/2e972c0b8668/summary.csv) · [정확한 사건 시각과 판독 시각](../results/2e972c0b8668/clocks.csv) · [핵 단면 영상](../results/2e972c0b8668/kato_spatial.mp4) · [검출 문턱 대조](../results/2e972c0b8668/threshold_sensitivity.csv)
+[검출 온도](../results/2e972c0b8668/summary.csv) · [정확한 사건 시각과 판독 시각](../results/2e972c0b8668/clocks.csv) · [3D 영상](kato_3d.mp4) · [3D 프레임 기록](kato_3d.csv) · [핵 단면 영상](../results/2e972c0b8668/kato_spatial.mp4) · [검출 문턱 대조](../results/2e972c0b8668/threshold_sensitivity.csv)
 
 [![외부 실험과 민감도 검증](sheet-5.png)](sheet-5.png)
 
@@ -55,7 +55,7 @@
 
 ## 다시 만들기
 
-이 폴더에서 다음 명령을 실행한다. [생성 코드](build_board.py)는 노트북의 물성과 성장확률 함수로 450 K의 네 경로를 다시 계산하고 저장된 값과 대조한다. 이어서 저장소에 포함된 원본 수식 PDF와 결과 그림을 읽어 보드 PDF 3종과 페이지별 PNG 5장을 만든다. 기본 글꼴은 Segoe UI이며 없으면 DejaVu Sans를 사용한다.
+4쪽은 저장된 [3D 성장 그림](kato_3d_stages.png)을 사용한다. 그림부터 재생성하려면 [3D 렌더링](../README.md#3d-kmc)을 먼저 실행한다. 보드를 만들려면 이 폴더에서 다음 명령을 실행한다. [생성 코드](build_board.py)는 노트북의 물성과 성장확률 함수로 450 K의 네 경로를 다시 계산하고 저장된 값과 대조한다. 이어서 저장소에 포함된 원본 수식 PDF와 결과 그림을 읽어 보드 PDF 3종과 페이지별 PNG 5장을 만든다. 기본 글꼴은 Segoe UI이며 없으면 DejaVu Sans를 사용한다.
 
 ```bash
 python3 -m pip install numpy scipy matplotlib pillow "PyMuPDF>=1.24.3"

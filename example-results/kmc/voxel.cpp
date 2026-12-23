@@ -9,28 +9,31 @@ using namespace std;
 struct V {double x,y,z; V operator+(V b)const{return {x+b.x,y+b.y,z+b.z};}
  V operator*(double s)const{return {x*s,y*s,z*s};}
 };
-static const V colors[3]={{168,190,207},{246,173,48},{15,163,145}};
+
 struct P{double x,y;P operator+(P b)const{return {x+b.x,y+b.y};} P operator*(double k)const{return {x*k,y*k};}};
-extern "C" void paint(unsigned char* pix,const float* bc,int w,int h,int mode,double az,double el,double unit){
- const int N=32; const int S=N*N*N;
+extern "C" void paint(unsigned char* pix,const float* bc,int w,int h,int mode,double az,double el,double unit,int N,const unsigned char* rgb){
+ const int S=N*N*N;
+ V colors[3];
+ for(int i=0;i<3;i++) colors[i]={double(rgb[3*i]),double(rgb[3*i+1]),double(rgb[3*i+2])};
  const double a=az*M_PI/180.0,e=el*M_PI/180.0;
  P axes[3]={{-sin(a)*unit,cos(a)*sin(e)*unit},{cos(a)*unit,sin(a)*sin(e)*unit},{0.,-cos(e)*unit}};
  P center={w/2.,h/2.};
  vector<unsigned char> occ(S);
- auto idx=[](int x,int y,int z){return (x*32+y)*32+z;};
- auto valid=[](int x,int y,int z){return x>=0 && x<32 && y>=0 && y<32 && z>=0 && z<32;};
+ auto idx=[N](int x,int y,int z){return (x*N+y)*N+z;};
+ auto valid=[N](int x,int y,int z){return x>=0 && x<N && y>=0 && y<N && z>=0 && z<N;};
  auto filled=[&](int *q){return valid(q[0],q[1],q[2])&&occ[idx(q[0],q[1],q[2])];};
  for(int x=0;x<N;x++)for(int y=0;y<N;y++)for(int z=0;z<N;z++){
    int j=idx(x,y,z);
-   occ[j]=mode==0? !(x>=16 && y>=16 && z>=16) : mode==3?true:bc[j*2+mode-1]>=.5f;
+   occ[j]=mode==0? !(x>=N/2 && y>=N/2 && z>=N/2) : mode==3?true:bc[j*2+mode-1]>=.5f;
  }
  // Isometric back-to-front order guarantees hidden surfaces are masked.
- for(int d=0;d<=93;d++)for(int x=max(d-62,0);x<=min(d,31);x++)for(int y=max(d-x-31,0);y<=min(31,d-x);y++){
+ const int last=N-1;
+ for(int d=0;d<=3*last;d++)for(int x=max(d-2*last,0);x<=min(d,last);x++)for(int y=max(d-x-last,0);y<=min(last,d-x);y++){
   int z=d-x-y; int j=idx(x,y,z); if(!occ[j])continue;
   double B=bc[2*j],C=bc[2*j+1],A=max(0.,1.-B-C);
   V base=(mode==1||mode==2)?colors[mode]:colors[0]*A+colors[1]*B+colors[2]*C;
   int v[3]={x,y,z};
-  P corner=center+axes[0]*(x-16)+axes[1]*(y-16)+axes[2]*(z-16);
+  P corner=center+axes[0]*(x-N/2)+axes[1]*(y-N/2)+axes[2]*(z-N/2);
   for(int k=0;k<3;k++){
     int nk[3]={x,y,z};nk[k]++;
     if(filled(nk))continue;
@@ -47,9 +50,10 @@ extern "C" void paint(unsigned char* pix,const float* bc,int w,int h,int mode,do
       q[i2]+=2*b2-1;int f3=filled(q);
       q[i1]-=2*b1-1;int f2=filled(q);
       double ao=1.-.117*(f1+f2)-.068*f3;
-      if(mode==0 && nk[k]==16){
-        double d1=v[i1]+b1-16, d2=v[i2]+b2-16;
-        ao*=.99-.145*exp(-d1/3.4)-.145*exp(-d2/3.4);
+      if(mode==0 && nk[k]==N/2){
+        double d1=v[i1]+b1-N/2, d2=v[i2]+b2-N/2;
+        const double r=3.4*N/32.;
+        ao*=.99-.145*exp(-d1/r)-.145*exp(-d2/r);
       }
       light[b1][b2]=ao;
     }

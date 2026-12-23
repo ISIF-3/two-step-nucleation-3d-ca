@@ -1,6 +1,6 @@
 # GST-225 승온 중 결정화 시뮬레이션
 
-[실행 노트북](GST225_Kato_Spatial_WF99.ipynb) · [모델 입력](gst225_parameters.json) · [Kato 관측값](kato_observations.csv) · [정량 검증](validation/README.md) · [결과 보드](board/README.md)
+[실행 노트북](GST225_Kato_Spatial_WF99.ipynb) · [모델 입력](gst225_parameters.json) · [Kato 관측값](kato_observations.csv) · [정량 검증](validation/README.md) · [결과 보드](board/README.md) · [3D KMC](#3d-kmc)
 
 비정질 GST-225를 301.15 K에서 600 K까지 가열했을 때 cubic과 trigonal 결정상이 언제 나타나는지 계산한다. 비등온 마스터 방정식으로 핵이 처음으로 임계 크기를 넘는 빈도를 구하고, 공간 제약을 둔 운동학적 몬테카를로(KMC)로 각 핵의 성장과 소멸을 추적한다.
 
@@ -38,7 +38,35 @@ jupyter lab GST225_Kato_Spatial_WF99.ipynb
 
 입력 JSON의 SHA-256 앞 12자리가 [결과 폴더](results/2e972c0b8668/) 이름이다. `provenance`에는 입력을 만들 때 참고한 파일의 이름과 해시가 남아 있다. 실행에 필요한 물성과 관측값은 JSON에 포함돼 있다.
 
-## 공간 결과 읽기
+## 3D KMC
+
+[![같은 64³ 격자에서 본 내부와 성장 중인 상, 상분율](board/kato_3d.gif)](board/kato_3d.mp4)
+
+[MP4](board/kato_3d.mp4) · [단계별 3D 그림](board/kato_3d_stages.png) · [202개 프레임의 시각과 상분율](board/kato_3d.csv) · [원본 3D 배열](results/2e972c0b8668/r06_s701.volumes.npz)
+
+0.6 K/s로 승온한 시드 701의 KMC 상태 202개를 시간순으로 표시했다. 처음부터 끝까지 동일한 주기 경계 이동을 적용해 계면 성장에 처음 진입한 C 핵을 상자 중앙에 놓았다. 상자의 크기와 상분율은 그대로다.
+
+- **왼쪽**은 앞쪽 1/8을 열어 본 정육면체다. 노출된 복셀은 비정질·cubic·trigonal의 실제 점유 비율로 혼색한다.
+- **가운데**는 성장 중인 상이 해당 복셀의 50% 이상을 차지한 위치만 표시한다. 여러 깊이의 복셀이 겹쳐 보이므로 화면에서 보이는 면적과 체적분율은 다르다.
+- **오른쪽**은 전체 262,144개 복셀에서 부분 점유까지 합한 체적분율이다. 그래프는 해당 상이 0.1%에 도달한 때부터의 시간이고, 상단 시각과 하단 막대는 301.15 K에서 시작한 전체 승온 기준이다.
+
+| 성장하는 상 | 표시한 온도 (K) | 전체 승온에서의 시각 (s) | 10% → 90% |
+|---|---:|---:|---:|
+| Cubic | 410.819–434.782 | 182.781232–222.719431 | 10.228 s |
+| Trigonal | 518.222–518.244 | 361.786439–361.823028 | 16.188 ms |
+
+각 전환은 전체 분율이 0.1%, 1%, 2%, …, 99%, 99.9%에 처음 도달한 시점의 101개 상태로 구성된다. 두 전환 사이의 139.07초는 생략했다. 화면 사이에 가상 구조를 보간하지 않았다. 재생 속도와 실제 전환 속도는 다르다.
+
+### 3D 영상 다시 만들기
+
+저장소 전체를 내려받고 이 폴더에서 Python 3.11, NumPy, Pillow, C++17 컴파일러와 libx264를 지원하는 FFmpeg를 사용한다. [렌더링 코드](board/render_3d.py)는 [기존 가상 물질 렌더러](../../example-results/kmc/render.py)의 카메라와 조명을 그대로 사용한다. 전체 부피, 원래 단면 및 전환 소요 시간을 대조한 후 GIF, MP4, CSV와 보드용 PNG를 만든다.
+
+```bash
+python3 -m pip install numpy pillow
+python3 board/render_3d.py
+```
+
+## 2D 단면
 
 [핵 중심 단면](results/2e972c0b8668/nucleus_sections.png) · [전환 영상](results/2e972c0b8668/kato_spatial.mp4) · [3D 배열](results/2e972c0b8668/r06_s701.volumes.npz) · [시점별 온도와 분율](results/2e972c0b8668/section_clock.csv) · [부피와 사건 검산](results/2e972c0b8668/audit.csv)
 

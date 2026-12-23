@@ -27,7 +27,7 @@ def compile_renderer():
                         str(HERE/"voxel.cpp"), "-o", str(dest)], check=True)
         lib = ct.CDLL(str(dest))
         lib.paint.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_int, ct.c_int, ct.c_int,
-                              ct.c_double, ct.c_double, ct.c_double]
+                              ct.c_double, ct.c_double, ct.c_double, ct.c_int, ct.c_void_p]
         lib.paint.restype = None
         return lib
 
@@ -49,15 +49,24 @@ def dot(d, x, y, r, colour):
     d.ellipse(tuple(round(SS*a) for a in (x-r,y-r,x+r,y+r)), fill=colour)
 
 
-def cube(lib, image, bc, x, y, mode):
+DEFAULT_RGB = ((168,190,207), (246,173,48), (15,163,145))
+
+
+def cube(lib, image, bc, x, y, mode, rgb=DEFAULT_RGB, height=290):
+    n = bc.shape[0]
+    if n % 2 or n < 2 or bc.shape != (n,n,n,2) or mode not in (0,1,2,3):
+        raise ValueError("Expected an even cubic B/C lattice and a valid view")
+    half = n // 2
+    bc = np.ascontiguousarray(bc, dtype=np.float32)
+    rgb = np.ascontiguousarray(rgb, dtype=np.uint8).reshape(3, 3)
     # Shared fixed camera. A cutaway exposes the central planes, while
     # a separate mask displays all sites at least half occupied by the product.
     az, el = 38., 28.
     a, e = np.deg2rad([az, el])
-    unit = 290*SS / (32 * (np.cos(e) + np.sin(e) * (np.cos(a)+np.sin(a))))
-    w = 308*SS
+    unit = height*SS / (n * (np.cos(e) + np.sin(e) * (np.cos(a)+np.sin(a))))
+    w = (height+18)*SS
     pixels = np.zeros((w, w, 4), dtype=np.uint8)
-    lib.paint(pixels.ctypes.data, bc.ctypes.data, w, w, mode, az, el, unit)
+    lib.paint(pixels.ctypes.data, bc.ctypes.data, w, w, mode, az, el, unit, n, rgb.ctypes.data)
 
     def project(v):
         i, j, k = v
@@ -67,14 +76,14 @@ def cube(lib, image, bc, x, y, mode):
     def wire(front):
         d = ImageDraw.Draw(image)
         for axis in range(3):
-            for i in (-16, 16):
-                for j in (-16, 16):
+            for i in (-half, half):
+                for j in (-half, half):
                     if ((i>0 and j>0) != front):
                         continue
-                    v = [-16]*3
+                    v = [-half]*3
                     v[(axis+1)%3], v[(axis+2)%3] = i, j
                     start = project(v)
-                    v[axis] = 16
+                    v[axis] = half
                     line(d, [start, project(v)], "#7b94a5" if front else "#bfced8", 1)
     if mode:
         wire(False)

@@ -293,8 +293,8 @@ def results():
     start()
     heading('GST-225 during continuous heating','KATO     /     04',
             'Cubic appeared first in all 12 runs. Trigonal reached 1% in 11 runs by 600 K.')
-    row_title(224,'06','From nuclei to phase fractions',blue,['A section through a growing nucleus','Three seeds at each heating rate'])
-    put_image(out/'nucleus_sections.png',64,382,1646,1004)
+    row_title(224,'06','From nuclei to phase fractions',blue,['3D cutaway    ·    0.6 K/s    ·    Seed 701','Three seeds at each heating rate'])
+    put_image(here/'kato_3d_stages.png',64,382,1646,1004)
     put_image(out/'phase_histories.png',1818,375,1658,1018)
     line(1769,395,1769,1375)
     row_title(1430,'07','Experiment and prediction',sea,['First recorded frame at or above 1%','Independent C nuclei in cubic GST'])
@@ -303,7 +303,7 @@ def results():
     line(1769,1585,1769,2310)
     tx(2630,2221,'Cubic MAE   8.1 K   (12 detected)        Trigonal MAE   17.0 K   (11 detected)',36,sea,True,w=1655)
     tx(2630,2299,'Within ±20 K     /     Cubic 12 of 12     /     Trigonal 8 of 12     ·     1 undetected',33,muted,w=1645)
-    foot('04','Kato et al. (2005), Table 1    ·    Calibration used the 0.6 K/s cubic peak. Crossings in the section use event times. XRD comparisons use 2 s frames.')
+    foot('04','Kato et al. (2005), Table 1    ·    Calibration used the 0.6 K/s cubic peak. 3D views use event times. XRD comparisons use 2 s frames.')
     return export()
 def compare():
     start()

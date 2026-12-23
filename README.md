@@ -4,9 +4,15 @@
 
 **비정질 GST에서 cubic이 먼저 생기고, 어느 조건에서 trigonal로 바뀌는가?** 이 브랜치는 공간 제약을 반영한 WF99 모델로 핵의 생성, 수축, 소멸과 계면 성장을 추적한다. Kato의 연속 승온 조건에서 12회 모두 cubic이 먼저 검출됐고, 11회는 600 K까지 trigonal도 검출됐다.
 
-[![GST-225의 3D 격자 단면에서 본 비정질에서 cubic으로의 전환과 cubic에서 trigonal로의 전환](kmc/prototype/board/kato_preview.gif)](kmc/prototype/results/2e972c0b8668/kato_spatial.mp4)
+## 3D KMC · GST-225의 두 단계 전환
 
-**0.6 K/s · 시드 701 · 64³ 격자의 한 단면**　회색은 비정질, 파랑은 cubic, 주황은 trigonal이다. 위의 백분율은 시료 전체의 해당 상 체적분율이다. 각 화면의 시계는 해당 상이 0.1%에 도달한 순간에 시작한다. 왼쪽은 초, 오른쪽은 밀리초 단위다. 프레임은 분율 변화에 맞춰 배치했다. [원본 영상](kmc/prototype/results/2e972c0b8668/kato_spatial.mp4) · [프레임별 시간과 온도](kmc/prototype/results/2e972c0b8668/section_clock.csv)
+[![GST-225 정육면체 내부, 성장하는 결정상과 전체 상분율을 동기화한 3D 영상](kmc/prototype/board/kato_3d.gif)](kmc/prototype/board/kato_3d.mp4)
+
+**0.6 K/s · 시드 701 · 64³ · 한 변 41.18 nm**　왼쪽은 앞쪽 1/8을 열어 본 시료 내부, 가운데는 성장 중인 결정상, 오른쪽은 전체 격자의 상분율이다. 회색은 비정질(A), 파랑은 cubic(B), 주황은 trigonal(C)이다.
+
+이 시드에서 **10%에서 90%까지** cubic은 **10.23초**, trigonal은 **16.19밀리초**가 걸렸다. 아래 막대는 전체 승온 중 현재 위치다. 각 전환을 분율 기준으로 확대해 재생하고, 두 구간 사이의 139.07초는 건너뛴다.
+
+[3D MP4](kmc/prototype/board/kato_3d.mp4) · [단계별 3D 그림](kmc/prototype/board/kato_3d_stages.png) · [프레임별 시각과 분율](kmc/prototype/board/kato_3d.csv) · [같은 계산의 2D 단면](kmc/prototype/board/kato_preview.gif) · [표시 규칙과 재현](kmc/prototype/README.md#3d-kmc)
 
 ## 핵에서 상분율까지
 
